@@ -1,2 +1,5 @@
-# ses-tns
-SES Tactical Navigation System – Knox Region
+# SES TNS Knox — development prototype
+Not approved for emergency navigation. Do not interpret missing restrictions as permission to proceed.
+Upload these files to the repository root (not the containing folder). Host over HTTPS; GitHub Pages on Free requires a public repository. Do not publish restricted Melway material. No Melway photographs or derived index are included. The PDF picker is local only and may require reselecting after restart.
+Open the deployed site, install through Safari Add to Home Screen, open installed app online, tap Download Knox map data. This requests an approximate regional rectangle from OpenStreetMap Overpass; it is not a confirmed SES response boundary or the exact 19-page coverage. No data is bundled; API access may fail or time out. Import accepts raw Overpass JSON with geometry and tags. Once stored, test reload, search, layers, and map in airplane mode. iOS can evict storage. Recheck before each use.
+OpenStreetMap contributors, ODbL: https://www.openstreetmap.org/copyright . Map snapshot date shown. OSM data is not authoritative for truck safety. No offline routing, house number lookup, verified Melway grid conversion, flood zones, official bridge database or live alerts implemented. GPS requires device permission. Vehicle profile is stored locally and is not used for safety calculations.
