@@ -1,0 +1,1 @@
+V5.3: upload the six application files at repository root. Retains IndexedDB. Blue B = possible DTP match, NOT confirmed. Nearby DTP records within 250 m are not matched clearance. NHVR dataset unavailable; no NHVR records bundled. Official network download instructions linked in UI. No truck routing certification. Browser/iPhone testing pending.

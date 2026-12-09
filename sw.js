@@ -1,4 +1,4 @@
-const CACHE='ses-tns-shell-v52',LIB='https://cdn.jsdelivr.net/npm/maplibre-gl@5.11.0/dist/';
+const CACHE='ses-tns-shell-v53',LIB='https://cdn.jsdelivr.net/npm/maplibre-gl@5.11.0/dist/';
 const SHELL=['./','./index.html','./app.js','./gpu.js','./style.css','./manifest.webmanifest','./icon.png','./dtp_knox.csv'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{let c=await caches.open(CACHE);await c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})));for(let file of ['maplibre-gl.js','maplibre-gl.css'])try{let req=new Request(LIB+file,{mode:'no-cors'});let r=await fetch(req);if(r.ok||r.type==='opaque')await c.put(req,r)}catch{}await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(let k of await caches.keys())if(k.startsWith('ses-tns-shell-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
