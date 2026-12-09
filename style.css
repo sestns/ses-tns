@@ -6,3 +6,5 @@ main{max-width:1400px}.map{height:62vh}.legend{font-size:12px;padding:8px 0}canv
 
 .mapfull .map{position:fixed;inset:0;height:100dvh;z-index:1000;border-radius:0}.controls #full{font-size:12px}.mapfull{overflow:hidden}
 #gpuMap{position:absolute;inset:0;width:100%;height:100%}#gpuMap[hidden]{display:none}#engine{padding:8px 0;font-size:13px;font-weight:600}#gpuMap canvas{touch-action:none}.controls,.credit{z-index:2}.maplibregl-popup-content{color:#182a36;font:14px system-ui}.maplibregl-popup-content button{padding:5px}.maplibregl-map{font:12px system-ui}.mapfull .map{height:100dvh}#heightfetch,#structurefetch{background:#086c70;color:white}details p{font-size:14px}
+
+#navmode{font:inherit;padding:9px;border:1px solid #b9c1bf;border-radius:8px;background:white;color:#20272e}.mode-note{font-size:.85rem;color:#49565b;margin:5px 0 9px}
