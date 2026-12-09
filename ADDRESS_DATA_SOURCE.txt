@@ -1,2 +1,4 @@
 State of Victoria, Vicmap Address, FeatureServer layer 0. Retrieved 2026-12-09T04:24:15.757Z via council code 336. https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/ArcGIS/rest/services/Vicmap_Address/FeatureServer/0/query
 86,686 source records. Compact JSON retains address, WGS84 longitude/latitude rounded to seven decimals, PFI. Repeated address strings retained. No buffer. Verify source licensing before redistribution; Vicmap open data catalogue: https://discover.data.vic.gov.au/dataset/vicmap-address-address-point . Address points are not vehicle access approvals.
+
+Truck Navigation V6.8.1 preview: expanded Vicmap Address data supplied as 12 geographic tiles; 631,575 distinct address + rounded coordinate records; original Tactical Map address data remains Knox-only. See EXPANDED_DATA_README.txt.
