@@ -1,5 +1,5 @@
-const CACHE='ses-tns-shell-v54',LIB='https://cdn.jsdelivr.net/npm/maplibre-gl@5.11.0/dist/';
-const SHELL=['./','./index.html','./app.js','./gpu.js','./dashboard.js','./style.css','./manifest.webmanifest','./icon.png','./dtp_knox.csv'];
+const CACHE='ses-tns-shell-v56',LIB='https://cdn.jsdelivr.net/npm/maplibre-gl@5.11.0/dist/';
+const SHELL=['./','./index.html','./app.js','./gpu.js','./dashboard.js','./style.css','./manifest.webmanifest','./icon.png','./dtp_knox.csv','./emergency_knox.geojson','./vicmap_knox.geojson'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{let c=await caches.open(CACHE);await c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})));for(let file of ['maplibre-gl.js','maplibre-gl.css'])try{let req=new Request(LIB+file,{mode:'no-cors'});let r=await fetch(req);if(r.ok||r.type==='opaque')await c.put(req,r)}catch{}await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(let k of await caches.keys())if(k.startsWith('ses-tns-shell-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{let u=new URL(e.request.url);if(e.request.method!=='GET'||!(u.origin===self.location.origin||e.request.url.startsWith(LIB)))return;e.respondWith((async()=>{let c=await caches.open(CACHE),hit=await c.match(e.request);if(hit)return hit;let r=await fetch(e.request);if(r.ok||r.type==='opaque')await c.put(e.request,r.clone());return r})())});

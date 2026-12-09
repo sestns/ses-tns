@@ -1,0 +1,3 @@
+Triple Zero Victoria emergency markers, user-supplied TZV_EMERGENCY_MARKERS_20260611 GeoJSON. Source catalogue: https://data.gov.au/data/dataset/39183381-79c8-4b56-9102-263ad6fd7086
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Adaptation: clipped to app coverage rectangle; DirText removed from public bundle. No live access verification.
