@@ -9,7 +9,7 @@ function voiceEvents(state,at){
   if(due.length)out.push({key:'h'+i,marks:due.map(x=>'h'+i+':'+x),d,priority:h.level==='conflict'?0:h.level==='possible'?1:3,text:hazardSpeech(h,d)});
  }
  const i=state.turns.findIndex(t=>t.at>at+8);
- if(i>=0){const t=state.turns[i],d=t.at-at, due=[300,80].filter(x=>d<=x&&!state.sent.has('t'+i+':'+x));if(due.length)out.push({marks:due.map(x=>'t'+i+':'+x),d,priority:d<80?2:4,text:`In ${spokenDistance(d)}, estimated instruction: ${t.text}. Follow road signs.`});}
+ if(i>=0){const t=state.turns[i],d=t.at-at, due=[Math.max(350,Math.min(1000,Number(state.lead)||350),Math.min(1000,Math.ceil((state.speed||0)/3.6*15/50)*50)),150,50].filter(x=>d<=x&&!state.sent.has('t'+i+':'+(x>=350?'early':x)));if(due.length)out.push({marks:due.map(x=>'t'+i+':'+(x>=350?'early':x)),d,priority:d<=50?2:4,text:`In ${spokenDistance(d)}, ${t.text}. Follow road signs.`});}
  if(state.total-at<20&&!state.sent.has('arrival'))out.push({marks:['arrival'],d:0,priority:2,text:'Near the mapped destination. Verify actual property access.'});
  return out.sort((a,b)=>a.priority-b.priority||a.d-b.d);
 }
@@ -24,7 +24,7 @@ function say(text,done){if(!synth||!$('voice-enable').checked)return false;const
 function voiceBegin(n){cancelSpeech();speechState={hazards:routeGroups(n.r),turns:n.turns,total:n.model.m,sent:new Set(),paused:false};lastSpeech=0;}
 function voicePause(){if(speechState&&!speechState.paused){cancelSpeech();speechState.paused=true;}}
 function voiceStop(){cancelSpeech();speechState=null;}
-function voiceTick(at){if(!speechState||!$('voice-enable').checked)return;speechState.paused=false;if(speechBusy||Date.now()-lastSpeech<1200)return;const e=voiceEvents(speechState,at)[0];if(e&&say(e.text,()=>e.marks.forEach(k=>speechState?.sent.add(k)))){} }
+function voiceTick(at){if(!speechState||!$('voice-enable').checked)return;speechState.paused=false;if(speechBusy||Date.now()-lastSpeech<1200)return;speechState.lead=Number($('turn-lead').value)||350;speechState.speed=typeof speed==='number'?speed:0;const e=voiceEvents(speechState,at)[0];if(e&&say(e.text,()=>e.marks.forEach(k=>speechState?.sent.add(k)))){} }
 $('voice-enable').onchange=()=>{if(!$('voice-enable').checked){cancelSpeech();$('voice-status').textContent='Voice muted. Visual alerts remain active.';}else say('Voice enabled. Navigation preview only. Verify road signs and restrictions.');};
 $('voice-test').onclick=()=>{cancelSpeech();$('voice-enable').checked=true;say('SES TNS voice test. Warning. Bridge ahead in five hundred metres. Verify clearance and load restrictions.');};
 if(synth){refreshVoices();synth.addEventListener('voiceschanged',refreshVoices);}else{$('voice-enable').disabled=true;$('voice-test').disabled=true;$('voice-status').textContent='Speech synthesis not supported. Visual alerts remain active.';}
