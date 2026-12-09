@@ -18,12 +18,13 @@ function groupHazards(hazards){
   const kind=structureKind(h),road=name(h);
   const candidates=kind&&!mapped(h)?groups.filter(g=>g.kind===kind&&g.records.every(a=>Math.abs(a.at-h.at)<=30&&distance(a,h)<=(g.anchor?40:30)&&(!road||!name(a)||road===name(a)))&&(!g.anchor||distance(g.anchor,h)<=35)):[];
   candidates.sort((a,b)=>Number(Boolean(b.anchor))-Number(Boolean(a.anchor))||distance(a.anchor||a.records[0],h)-distance(b.anchor||b.records[0],h));
-  let g=candidates[0];
+  // Non-structure records: group only identical descriptions close together, not different limits or distinct hazards.
+  let g=candidates[0]||(!kind?groups.find(g=>!g.kind&&g.records.every(a=>a.text===h.text&&Math.abs(a.at-h.at)<=15&&distance(a,h)<=15)):null);
   if(!g){g={kind,anchor:kind&&mapped(h)?h:null,records:[],at:h.at,point:h.point,level:h.level,text:h.text};groups.push(g);}
   g.records.push(h);g.at=Math.min(g.at,h.at);
   if(hazardSeverity[h.level]>hazardSeverity[g.level]){g.level=h.level;g.point=h.point;}
  }
- for(const g of groups){g.records.sort((a,b)=>a.at-b.at);if(g.kind){const named=g.records.map(structureRoad).find(Boolean);g.title=(named?named+' — ':'')+g.kind+(g.records.length>1?' crossing area':'');g.text=g.records.length>1?`${g.title} • ${g.records.length} associated records; verify carriageway and restrictions.`:g.records[0].text;}}
+ for(const g of groups){g.records.sort((a,b)=>a.at-b.at);if(!g.kind&&g.records.length>1){g.text=g.records[0].text+` • ${g.records.length} associated records`;}if(g.kind){const named=g.records.map(structureRoad).find(Boolean);g.title=(named?named+' — ':'')+g.kind+(g.records.length>1?' crossing area':'');g.text=g.records.length>1?`${g.title} • ${g.records.length} associated records; verify carriageway and restrictions.`:g.records[0].text;}}
  return groups.sort((a,b)=>a.at-b.at);
 }
 function routeGroups(r){return r.displayGroups||(r.displayGroups=groupHazards(r.assessment.hazards));}
