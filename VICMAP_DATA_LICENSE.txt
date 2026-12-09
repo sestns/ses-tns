@@ -1,1 +1,3 @@
 Source: State of Victoria, Vicmap Transport TR_ROAD_INFRASTRUCTURE, DataShare order MI8HO8. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Modified: filtered to existing SES TNS bounding box, selected infrastructure types and positive height values, converted EPSG:7844 to EPSG:4326, selected fields, zero height treated as unknown. Not validated for operational navigation.
+
+Expanded navigation source: State of Victoria, Vicmap Transport TR_ROAD_INFRASTRUCTURE, DataShare order MI8HO8, CC BY 4.0. Filtered to bounding box 145.08,-38.08,145.53,-37.70, transformed GDA2020 to WGS84; selected features and positive limits, signal coordinates retained with PFI. No positive load limits in regional extract. Original tactical map remains unchanged.
