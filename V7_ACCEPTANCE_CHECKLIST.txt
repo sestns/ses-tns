@@ -1,0 +1,28 @@
+SES TNS V7.0 — Acceptance checklist (all device tests pending unless recorded by tester)
+Tester: __________ Device / OS / browser: __________ Date: __________
+Use stationary simulation only; never rely on this prototype while driving.
+Mark PASS / FAIL / NOT TESTED and record evidence.
+
+01 [ ] Desktop main URL opens V7.0 Truck Navigation
+02 [ ] iPhone main URL opens V7.0 mobile Truck Navigation
+03 [ ] Switch to Tactical Map and Infrastructure Finder and back
+04 [ ] Readable light/dark interface, address fields, compact banner
+05 [ ] Search 607 Burwood Highway, Knoxfield and 1 Abbey Court, Wantirna
+06 [ ] Calculate candidates; map fits route; examine warnings
+07 [ ] Search 1284 Mount Dandenong Tourist Road, Kalorama; calculate candidates
+08 [ ] Terrain chart and estimated gradient warnings display
+09 [ ] Tap/hover infrastructure and expand source records; cluster zoom works
+10 [ ] Simulate journey; voice test; 350m advance instruction where applicable
+11 [ ] Simulate wrong turn; new candidates assessed; guidance paused for review
+12 [ ] Prepare / Repair: 68/68 resources and active V7.0 controller
+13 [ ] Pause/resume preparation; missing resource reported and repaired
+14 [ ] Request persistent storage; record granted/not granted
+15 [ ] Airplane Mode, Wi-Fi off, close and reopen from Home Screen
+16 [ ] Repeat address, route, terrain, voice, wrong-turn and tactical tests offline
+17 [ ] Reboot device, repeat offline cold-start test
+18 [ ] Outdoor stationary GPS test; accuracy warning and poor-fix behavior
+19 [ ] Independent review of restrictions, road applicability, boundaries and data freshness
+20 [ ] Authorised VICSES review and formal decision on any permitted operational use
+
+FAIL or NOT TESTED on a safety-critical item blocks operational acceptance.
+Software release candidate is not an operational approval.
