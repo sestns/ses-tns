@@ -1,0 +1,1 @@
+V9.0 scrollable expanded map. Copy all files into existing repository. Activate update90.html online; prepare/repair 81 resources. Full expands map in page flow; use the scroll strips or mobile right gutter to scroll page, drag map to pan. Exit restores normal size. Routing and terrain data unchanged. Browser/device testing required. Training/evaluation only.
