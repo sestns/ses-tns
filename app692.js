@@ -41,7 +41,7 @@ function search(){let q=norm($('search').value),r=$('results');r.replaceChildren
 function xy(p){return [(p[0]-center[0])*scale*.79+canvas.clientWidth/2,(center[1]-p[1])*scale+canvas.clientHeight/2]}function render(){
 markerHits=[];let w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1;if(!w||!h)return;
 if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
-ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.fillStyle='#edf0e8';ctx.fillRect(0,0,w,h);ctx.lineCap='round';ctx.lineJoin='round';
+ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.fillStyle='#edf0e8';ctx.fillRect(0,0,w,h);window.TNSTerrain85?.draw(ctx,xy,w,h,scale);ctx.lineCap='round';ctx.lineJoin='round';
 let vis=[];for(let f of nearby(center[0]-(w/2+30)/(scale*.79),center[1]-(h/2+30)/scale,center[0]+(w/2+30)/(scale*.79),center[1]+(h/2+30)/scale)){if(interacting&&f.rank<2&&!f.k.some(k=>k!=='roads'))continue;if(window.knoxLineInScope&&!window.knoxLineInScope(f))continue;let p=f.p.map(xy);if(p.every(v=>v[0]<-30)||p.every(v=>v[0]>w+30)||p.every(v=>v[1]<-30)||p.every(v=>v[1]>h+30))continue;vis.push({f,p})}
 function line(p,color,width,dash=[]){if(p.length<2)return;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(...p[0]);for(let v of p.slice(1))ctx.lineTo(...v);ctx.stroke();ctx.setLineDash([])}
 function marker(p,color,text){ctx.fillStyle=color;ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(...p,7,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='white';ctx.fillText(text,...p);ctx.textBaseline='alphabetic';ctx.textAlign='start'}
