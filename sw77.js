@@ -1,0 +1,8 @@
+ 'use strict';
+importScripts('./offline-manifest77.js');
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url),base=new URL(self.registration.scope);if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||(u.searchParams.has('repair701')||u.searchParams.has('repair76')))return;let rel='./'+u.pathname.slice(base.pathname.length);if(rel==='./')rel='./index.html';if(!OFFLINE692_FILES.includes(rel))return;
+e.respondWith((async()=>{const c=await caches.open(OFFLINE692_CACHE),key=new URL(rel,base).href;const cached=await c.match(key);
+if((rel.endsWith('.html')||rel==='./manifest.webmanifest')){try{const r=await fetch(e.request,{cache:'no-store'});if(r.ok&&(await r.clone().text()).includes(rel==='./manifest.webmanifest'?'Tactical Navigation System (TNS)':'data-live-release="77"')){await c.put(key,r.clone()).catch(()=>{});return r;}}catch(_){}if(cached)return cached;return new Response('TNS live intelligence release page not cached. Reconnect and open update77.html.',{status:503,headers:{'Content-Type':'text/plain'}});}
+if(cached)return cached;if(!OFFLINE701_CHANGED.includes(rel)){for(const name of ['tns-expanded-76-v1',OFFLINE701_PREVIOUS,'ses-tns-expanded-698-v1','ses-tns-expanded-697-v1']){const prior=await (await caches.open(name)).match(key);if(prior&&prior.ok)return prior;}}return fetch(e.request);})());});
