@@ -6,27 +6,42 @@ function structureRoad(h){let m=h.text.match(/^(.+?): mapped (?:bridge way|tunne
 // Group for display only: an OSM crossing can anchor a compact cluster of
 // government records. Never infer that source records describe one physical deck.
 function groupHazards(hazards){
- const groups=[], seen=new Set();
+ const groups=[];
  const distance=(a,b)=>Math.hypot((a.point[0]-b.point[0])*87800,(a.point[1]-b.point[1])*111200);
- const name=h=>structureRoad(h).toLowerCase();
- const mapped=h=>/: mapped (bridge way|tunnel)/i.test(h.text);
- const records=[...hazards].sort((a,b)=>a.at-b.at).filter(h=>{const key=JSON.stringify([h.text,h.level,h.at,h.point.slice(0,2)]);if(seen.has(key))return false;seen.add(key);return true;});
- // Seed with mapped crossings first, so a nearby record cannot split a cluster
- // merely because it was encountered before the mapped crossing.
- const ordered=[...records.filter(h=>structureKind(h)&&mapped(h)),...records.filter(h=>!(structureKind(h)&&mapped(h)))];
+ const normalized=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
+ const road=h=>normalized(structureRoad(h));
+ // Display association only. Keep separate source records, geometry and all limits.
+ const isNamedRestriction=h=>/^[^:]+:\s*(?:hgv|access|goods|maxheight|maxweight|maxaxleload|maxwidth|maxlength|motor_vehicle|motorcar|vehicle|hazmat)(?:[:=]|\s)/i.test(h.text);
+ const ordered=[...hazards].sort((a,b)=>a.at-b.at);
  for(const h of ordered){
-  const kind=structureKind(h),road=name(h);
-  const candidates=kind&&!mapped(h)?groups.filter(g=>g.kind===kind&&g.records.every(a=>Math.abs(a.at-h.at)<=30&&distance(a,h)<=(g.anchor?40:30)&&(!road||!name(a)||road===name(a)))&&(!g.anchor||distance(g.anchor,h)<=35)):[];
-  candidates.sort((a,b)=>Number(Boolean(b.anchor))-Number(Boolean(a.anchor))||distance(a.anchor||a.records[0],h)-distance(b.anchor||b.records[0],h));
-  // Non-structure records: group only identical descriptions close together, not different limits or distinct hazards.
-  let g=candidates[0]||(!kind?groups.find(g=>!g.kind&&g.records.every(a=>a.text===h.text&&Math.abs(a.at-h.at)<=15&&distance(a,h)<=15)):null);
-  if(!g){g={kind,anchor:kind&&mapped(h)?h:null,records:[],at:h.at,point:h.point,level:h.level,text:h.text};groups.push(g);}
-  g.records.push(h);g.at=Math.min(g.at,h.at);
-  if(hazardSeverity[h.level]>hazardSeverity[g.level]){g.level=h.level;g.point=h.point;}
+  const kind=structureKind(h),name=road(h),namedRestriction=isNamedRestriction(h);
+  const match=groups.find(g=>g.kind===kind&&g.records.every(a=>{
+   const delta=Math.abs(a.at-h.at),d=distance(a,h);
+   if(kind){
+    // Same named crossing vicinity, not proof of a single bridge/deck.
+    if(name&&road(a))return name===road(a)&&delta<=50&&d<=50;
+    return normalized(a.text)===normalized(h.text)&&delta<=15&&d<=15;
+   }
+   if(normalized(a.text)!==normalized(h.text))return false;
+   // Named identical restrictions may cover several adjoining mapped sections.
+   return namedRestriction&&isNamedRestriction(a)?delta<=300&&d<=300:delta<=25&&d<=25;
+  }));
+  let g=match;
+  if(!g){g={kind,records:[],at:h.at,endAt:h.at,point:h.point,level:h.level,text:h.text};groups.push(g);}
+  g.records.push(h);g.at=Math.min(g.at,h.at);g.endAt=Math.max(g.endAt,h.at);
+  if((hazardSeverity[h.level]??-1)>(hazardSeverity[g.level]??-1)){g.level=h.level;g.point=h.point;}
  }
- for(const g of groups){g.records.sort((a,b)=>a.at-b.at);if(!g.kind&&g.records.length>1){g.text=g.records[0].text+` • ${g.records.length} associated records`;}if(g.kind){const named=g.records.map(structureRoad).find(Boolean);g.title=(named?named+' — ':'')+g.kind+(g.records.length>1?' crossing area':'');g.text=g.records.length>1?`${g.title} • ${g.records.length} associated records; verify carriageway and restrictions.`:g.records[0].text;}}
+ for(const g of groups){
+  const named=g.records.map(structureRoad).find(Boolean);
+  if(g.kind){g.title=(named?named+' — ':'')+g.kind+(g.records.length>1?' crossing area':'');g.text=g.records.length>1?g.title+'; verify each carriageway and restriction.':g.records[0].text;}
+  else{g.title=g.records[0].text;g.text=g.records[0].text;}
+ }
  return groups.sort((a,b)=>a.at-b.at);
 }
-function routeGroups(r){return r.displayGroups||(r.displayGroups=groupHazards(r.assessment.hazards));}
-function appendGroupDetails(parent,g){let p=document.createElement('p');p.textContent=`${(g.at/1000).toFixed(2)} km • ${g.level.toUpperCase()} • ${g.text}`;parent.append(p);if(g.records.length>1){let d=document.createElement('details'),s=document.createElement('summary');s.textContent=`View ${g.records.length} original source records`;d.append(s);for(const h of g.records){let el=document.createElement('p');el.textContent=`${(h.at/1000).toFixed(2)} km • ${h.level.toUpperCase()} • ${h.text}`;d.append(el);}parent.append(d);}}
+function routeGroups(r){return r.displayGroups83||(r.displayGroups83=groupHazards(r.assessment.hazards));}
+function appendGroupDetails(parent,g){
+ const fmt=v=>(v/1000).toFixed(2),range=fmt(g.at)+(g.endAt>g.at?'–'+fmt(g.endAt):'');
+ let p=document.createElement('p');p.textContent=`${range} km • ${g.level.toUpperCase()} • ${g.text}`;parent.append(p);
+ if(g.records.length>1){let d=document.createElement('details'),s=document.createElement('summary');s.textContent=`View ${g.records.length} original source records / sections`;d.append(s);for(const h of g.records){let el=document.createElement('p');el.textContent=`${fmt(h.at)} km • ${h.level.toUpperCase()} • ${h.text}`;d.append(el);}parent.append(d);}
+}
 if(typeof module!=='undefined')module.exports={groupHazards,structureKind};
